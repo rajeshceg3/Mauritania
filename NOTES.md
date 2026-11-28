@@ -40,3 +40,8 @@
 - DEFECT 6: moles (land strips) barely visible - darken outline/fill, or draw as ink jetties.
 - Also check 390 crop viewBox (freo-v1-390.png shot taken, not yet inspected) and scene shot (freo-v1-scene.png).
 - Probe harness: vite+probe must run in ONE bash call (detached servers get killed): (npx vite --port 5174 & sleep 4; node scripts/probe1.mjs; kill). Scripts dir has probe1.mjs (errors+measure+3 screenshots to /downloads).
+
+## v1 more findings (23:04)
+- 390 crop (viewBox B 150 140 460 420): town cluster sits at the RIGHT edge of the crop; prison/strip pills fall outside; big empty sea left. Next run: dump svg-space pin coords (projection outputs, not screen), recenter B/C/D viewBoxes on the town cluster + fix B offsets (mole/roundhouse/quay visible, prison/strip need in-crop offsets).
+- Scene check (South Mole, 390): renders at Australia craft level - breakwater, lighthouse, hotspot ring, day-drift sky all working. Journey UI intact.
+- Ship silhouette mark on map reads as dark blob: restyle shipMark (line art only, no filled hull) or replace with a simple sail triangle.
