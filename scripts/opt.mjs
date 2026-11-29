@@ -3,9 +3,9 @@ import fs from 'fs';
 // Auto-place map pills per breakpoint set. Usage: node scripts/opt.mjs
 const SETS={
  A:{vp:[1280,800],visible:['mole','boats','beach','roundhouse','westend','prison','markets','strip','artscentre','monument','wrecks','quay'],crop:[8,8,752,624],geo:true},
- B:{vp:[390,844],visible:['mole','roundhouse','prison','strip','quay'],crop:[300,150,400,380]},
- C:{vp:[320,568],visible:['roundhouse','prison','quay'],crop:[330,165,350,314]},
- D:{vp:[568,320],visible:['mole','roundhouse','prison','strip','quay'],crop:[280,155,430,355]},
+ B:{vp:[390,844],visible:['mole','roundhouse','prison','strip','quay'],crop:[292,33,400,612]},
+ C:{vp:[320,568],visible:['roundhouse','prison','quay'],crop:[309,154,350,369]},
+ D:{vp:[568,320],visible:['mole','roundhouse','prison','strip','quay'],crop:[269,138,430,402]},
 };
 const b=await chromium.launch();
 const out={};
