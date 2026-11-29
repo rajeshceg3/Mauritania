@@ -33,7 +33,7 @@ for(const name of Object.keys(SETS)){
   document.querySelectorAll('.ocean-names text,.tropic-label').forEach(el=>{const r=el.getBoundingClientRect();if(!r.width)return;out.push([(r.left-sr.left)*sx,(r.top-sr.top)*sy,(r.right-sr.left)*sx,(r.bottom-sr.top)*sy])});
   return out});
  geoBoxes.push(...g)
- const overlaps=(a,b)=>a[0]<b[2]+2&&a[2]>b[0]-2&&a[1]<b[3]+2&&a[3]>b[1]-2;
+ const overlaps=(a,b)=>a[0]<b[2]+10&&a[2]>b[0]-10&&a[1]<b[3]+10&&a[3]>b[1]-10;
  const anchorEnd=new Set(['mole','beach','roundhouse','wrecks','monument']);
  const anchorStart=new Set(['boats','westend','prison','strip','artscentre','quay']);
  function bbox(id,dx,dy){

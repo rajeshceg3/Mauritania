@@ -20,6 +20,7 @@ for(const [w,h,name] of views){
  }
  for(let i=0;i<d.pills.length;i++)for(let j=i+1;j<d.pills.length;j++)
   if(ov(d.pills[i].r,d.pills[j].r))issues.push('PILL-PILL '+d.pills[i].id+' x '+d.pills[j].id);
+  else{const gx=Math.max(d.pills[j].r[0]-d.pills[i].r[2],d.pills[i].r[0]-d.pills[j].r[2]),gy=Math.max(d.pills[j].r[1]-d.pills[i].r[3],d.pills[i].r[1]-d.pills[j].r[3]);const gap=Math.max(gx,gy);if(gap<8&&gap>-99)issues.push('GAP<8 '+d.pills[i].id+' x '+d.pills[j].id+' '+gap.toFixed(1))}
  for(const p of d.pills)for(const l of d.labels)
   if(ov(p.r,l.r))issues.push('PILL-LABEL '+p.id+' x '+l.id);
  const seedInfo=d.seeds.length?d.seeds.map(s=>(s[2]-s[0])|0+'x'+(s[3]-s[1])|0).join(','):'none';
