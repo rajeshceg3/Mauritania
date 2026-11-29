@@ -1,0 +1,27 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch();
+const pg=await b.newPage({viewport:{width:568,height:320}});
+await pg.goto('http://localhost:5174/#prison/1',{waitUntil:'networkidle'});
+await pg.waitForTimeout(1400);
+await pg.screenshot({path:'/downloads/r12-568-prison-initial.png'});
+await pg.click('#hotspot');await pg.waitForTimeout(600);
+await pg.screenshot({path:'/downloads/r12-568-prison.png'});
+await pg.goto('http://localhost:5174/#monument/1',{waitUntil:'networkidle'});
+await pg.waitForTimeout(1400);await pg.click('#hotspot');await pg.waitForTimeout(600);
+await pg.screenshot({path:'/downloads/r12-568-monument.png'});
+// colophon frames
+const p2=await b.newPage({viewport:{width:1280,height:800}});
+await p2.goto('http://localhost:5174/',{waitUntil:'networkidle'});await p2.waitForTimeout(2400);
+await p2.click('#information');await p2.waitForTimeout(600);
+await p2.screenshot({path:'/downloads/r12-1280-colophon.png'});
+await p2.evaluate(()=>{document.querySelector('#sheet').scrollTop=99999});
+await p2.waitForTimeout(400);
+await p2.screenshot({path:'/downloads/r12-1280-colophon-refs.png'});
+const p3=await b.newPage({viewport:{width:568,height:320}});
+await p3.goto('http://localhost:5174/#prison/1',{waitUntil:'networkidle'});
+await p3.waitForTimeout(1400);await p3.click('#hotspot');await p3.waitForTimeout(500);
+await p3.evaluate(()=>{document.querySelector('.story-copy').scrollTop=99999});
+await p3.waitForTimeout(400);
+await p3.screenshot({path:'/downloads/r12-568-prison-end.png'});
+await p3.close();
+await b.close();console.log('done');
