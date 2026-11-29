@@ -45,3 +45,9 @@
 - 390 crop (viewBox B 150 140 460 420): town cluster sits at the RIGHT edge of the crop; prison/strip pills fall outside; big empty sea left. Next run: dump svg-space pin coords (projection outputs, not screen), recenter B/C/D viewBoxes on the town cluster + fix B offsets (mole/roundhouse/quay visible, prison/strip need in-crop offsets).
 - Scene check (South Mole, 390): renders at Australia craft level - breakwater, lighthouse, hotspot ring, day-drift sky all working. Journey UI intact.
 - Ship silhouette mark on map reads as dark blob: restyle shipMark (line art only, no filled hull) or replace with a simple sail triangle.
+
+## v3 state (2026-11-29 09:30, expedition builder)
+- All v1 defects fixed: right-edge overflow (window east to 115.90 + fitExtent [[44,26],[712,614]]), river mouth channel polygon, pill overlaps (auto-placed offsets all 4 sets via scripts/opt.mjs), shipMark line art, Carnac speck (small-isles lighter + hidden in crops), moles inked+darker.
+- Land fill rebuilt: coastMain join + north-end extension out of window (Garden Island excluded; it closed wrong as mainland).
+- Crop viewBoxes recentered: B '300 150 400 380', C '330 165 350 314', D '280 155 430 355'; .atlas-svg.crop overflow:hidden.
+- anchorStart gained 'quay'. Verified: 5 viewports clean, 12-stop sheet, journey walk, dark relight, zero console errors.
