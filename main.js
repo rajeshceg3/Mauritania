@@ -28,7 +28,7 @@ const coastMain=(()=>{const lines=geo.coast.filter(l=>l.length>=3);const used=ne
 const coastChain=(()=>{let c=coastMain.slice();
  if(c[0][0]>c[c.length-1][0])c=c.slice().reverse(); // south first, north last
  // extend the north end out of the window top, with a slight westerly lean like the real coast
- if(c[c.length-1][0]<-31.9)c=c.concat([[-31.896,c[c.length-1][1]-0.008]]);
+ if(c[c.length-1][0]<-31.9)c=c.concat([[-31.82,c[c.length-1][1]-0.008]]);
  return c})();
 const landD=(()=>{const pts=coastChain.map(p=>projection([p[1],p[0]]));let d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');const north=pts[pts.length-1],south=pts[0];d+=`L830 ${north[1].toFixed(1)}L830 ${south[1].toFixed(1)}Z`;return d})();
 const landInkD='M'+coastChain.map(p=>{const [x,y]=projection([p[1],p[0]]);return x.toFixed(1)+' '+y.toFixed(1)}).join('L');
@@ -38,7 +38,7 @@ const moleD=Object.values(geo.moles).map(l=>dOf(l)+'Z').join('');
 const rottD=dOf(geo.rottnest)+'Z';const isleD=['carnac','parker','henrietta'].map(k=>dOf(geo.islets[k])+'Z').join('');
 const lakesD=geo.rottnestLakes.map(l=>dOf(l)+'Z').join('');
 
-const labelOffsetSets={"A":{"monument":[-26,-51],"prison":[-36,46],"artscentre":[-55,-20],"strip":[53,18],"markets":[-63,65],"quay":[-122,9],"boats":[-164,6],"westend":[109,-68],"wrecks":[-115,-8],"beach":[-25,-51],"roundhouse":[-147,31],"mole":[-145,-34]},"B":{"prison":[-26,51],"strip":[-26,-51],"quay":[50,31],"roundhouse":[1,57],"mole":[-26,-51]},"C":{"prison":[10,78],"quay":[50,-46],"roundhouse":[8,60]},"D":{"prison":[-36,46],"strip":[-42,-41],"quay":[-15,100],"roundhouse":[-6,-59],"mole":[-24,51]}};
+const labelOffsetSets={"A":{"monument":[-26,-51],"prison":[-36,46],"artscentre":[-55,-20],"strip":[53,18],"markets":[-63,65],"quay":[-120,64],"boats":[96,101],"westend":[109,-68],"wrecks":[-115,32],"beach":[-41,-41],"roundhouse":[-65,-124],"mole":[-59,-1]},"B":{"prison":[-26,51],"strip":[-26,-51],"quay":[50,31],"roundhouse":[20,53],"mole":[1,-57]},"C":{"prison":[-26,51],"quay":[-26,-51],"roundhouse":[20,56]},"D":{"prison":[-26,51],"strip":[-48,-35],"quay":[49,34],"roundhouse":[20,53],"mole":[1,-57]}};
 const mqD=matchMedia('(max-width:900px) and (max-height:480px)'),mqC=matchMedia('(max-width:360px)'),mqB=matchMedia('(max-width:600px)');
 let labelOffsets=labelOffsetSets.A;
 const visibleSets={A:['mole','boats','beach','roundhouse','westend','prison','markets','strip','artscentre','monument','wrecks','quay'],B:['mole','roundhouse','prison','strip','quay'],C:['roundhouse','prison','quay'],D:['mole','roundhouse','prison','strip','quay']};

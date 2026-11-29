@@ -25,13 +25,15 @@ for(const name of Object.keys(SETS)){
  },S.visible);
  const {pins,size,scale}=data;
  const sx=scale[0],sy=scale[1];
- const [cx0,cy0,cw,ch]=S.crop;const M=7; // margin inside crop
+ const [cx0,cy0,cw,ch]=S.crop;const M=12; // margin inside crop
  const boxes={}; // placed pill bboxes in svg units
  const geoBoxes=[];
- if(S.geo){const g=await pg.evaluate(()=>{const out=[];const svg=document.querySelector('.atlas-svg');const ctm=svg.getScreenCTM();const wrap=document.querySelector('#map').getBoundingClientRect();
-  document.querySelectorAll('.map-geo').forEach(el=>{const r=el.getBoundingClientRect();out.push([(r.left-wrap.left)/ctm.a,(r.top-wrap.top)/ctm.d,(r.left+r.width-wrap.left)/ctm.a,(r.top+r.height-wrap.top)/ctm.d])});return out});
-  geoBoxes.push(...g)}
- const overlaps=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
+ const g=await pg.evaluate(()=>{const out=[];const svg=document.querySelector('.atlas-svg');const sr=svg.getBoundingClientRect();const sx=760/sr.width,sy=640/sr.height;
+  document.querySelectorAll('.map-geo').forEach(el=>{if(!el.offsetParent)return;const r=el.getBoundingClientRect();out.push([(r.left-sr.left)*sx,(r.top-sr.top)*sy,(r.right-sr.left)*sx,(r.bottom-sr.top)*sy])});
+  document.querySelectorAll('.ocean-names text,.tropic-label').forEach(el=>{const r=el.getBoundingClientRect();if(!r.width)return;out.push([(r.left-sr.left)*sx,(r.top-sr.top)*sy,(r.right-sr.left)*sx,(r.bottom-sr.top)*sy])});
+  return out});
+ geoBoxes.push(...g)
+ const overlaps=(a,b)=>a[0]<b[2]+2&&a[2]>b[0]-2&&a[1]<b[3]+2&&a[3]>b[1]-2;
  const anchorEnd=new Set(['mole','beach','roundhouse','wrecks','monument']);
  const anchorStart=new Set(['boats','westend','prison','strip','artscentre','quay']);
  function bbox(id,dx,dy){
@@ -94,11 +96,13 @@ for(const name of Object.keys(SETS)){
  await pg.evaluate((m)=>{window.__plateTest.set(m)},placed);
  await pg.waitForTimeout(200);
  const rects=await pg.evaluate(()=>{const r={};document.querySelectorAll('.map-plate').forEach(bt=>{if(bt.style.display==='none')return;const q=bt.querySelector('span').getBoundingClientRect();r[bt.dataset.place]=[q.x,q.y,q.x+q.width,q.y+q.height]});return r});
+ const geos=await pg.evaluate(()=>{const out=[];document.querySelectorAll('.map-geo').forEach(el=>{if(!el.offsetParent)return;const r=el.getBoundingClientRect();out.push([r.x,r.y,r.x+r.width,r.y+r.height,el.dataset.geo])});return out});
  let bad=0;const keys=Object.keys(rects);
  for(let i=0;i<keys.length;i++){const a=rects[keys[i]];
-  if(a[0]<2||a[1]<2||a[2]>S.vp[0]-2||a[3]>S.vp[1]-2){bad++;console.log(name,'OUT',keys[i],a.map(v=>v|0).join(','))}
+  if(a[0]<4||a[1]<4||a[2]>S.vp[0]-4||a[3]>S.vp[1]-4){bad++;console.log(name,'OUT',keys[i],a.map(v=>v|0).join(','))}
   for(let j=i+1;j<keys.length;j++){const bb=rects[keys[j]];
-   if(a[0]<bb[2]&&a[2]>bb[0]&&a[1]<bb[3]&&a[3]>bb[1]){bad++;console.log(name,'OVERLAP',keys[i],keys[j])}}
+   if(a[0]<bb[2]+1&&a[2]+1>bb[0]&&a[1]<bb[3]+1&&a[3]+1>bb[1]){bad++;console.log(name,'OVERLAP',keys[i],keys[j])}}
+  for(const gg of geos){if(a[0]<gg[2]&&a[2]>gg[0]&&a[1]<gg[3]&&a[3]>gg[1]){bad++;console.log(name,'ONLABEL',keys[i],gg[4])}}
  }
  console.log(name,'done, issues:',bad,JSON.stringify(placed));
  out[name]=placed;
