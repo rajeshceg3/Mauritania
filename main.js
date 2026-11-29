@@ -17,11 +17,21 @@ const baseProj=geoMercator().fitExtent([[44,26],[712,614]],{type:'MultiPoint',co
 const lensC=baseProj([115.743,-32.056]),lensR=165,lensK=2.35;
 function projection(ll){const p=baseProj(ll);const dx=p[0]-lensC[0],dy=p[1]-lensC[1];const r=Math.hypot(dx,dy);const f=1+(lensK-1)*Math.pow(Math.max(0,1-r/lensR),1.5);return [lensC[0]+dx*f,lensC[1]+dy*f]}
 const dOf=pts=>pts.map((p,i)=>{const [x,y]=projection([p[1],p[0]]);return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join('');
-/* mainland coast: every OSM section is mainland; fill closes each east, ink strokes the lines only */
-const coastLines=geo.coast.filter(l=>l.length>=3);
-const landFillD=coastLines.map(l=>{const pts=l.map(p=>projection([p[1],p[0]]));const a=pts[0],b2=pts[pts.length-1];return 'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+`L830 ${b2[1].toFixed(1)}L830 ${a[1].toFixed(1)}Z`}).join('');
-const landInkD=coastLines.map(l=>dOf(l)).join('');
-const landD=landFillD;
+/* join the mainland coast sections south to north, drop 2-point artifacts; extend the north end out of frame along its own heading */
+const coastMain=(()=>{const lines=geo.coast.filter(l=>l.length>=3);const used=new Set();let main=lines.reduce((a,b)=>a.length>b.length?a:b);used.add(main);
+ for(;;){let best=null,bestD=1e9,mode=0;const h=main[0],t=main[main.length-1];
+  for(const l of lines){if(used.has(l))continue;const ends=[[l[0],t,1],[l[l.length-1],t,2],[l[l.length-1],h,3],[l[0],h,4]];
+   for(const [pt,ref,m] of ends){const d=Math.hypot(pt[0]-ref[0],pt[1]-ref[1]);if(d<bestD){bestD=d;best=l;mode=m}}}
+  if(!best||bestD>0.01)break;used.add(best);
+  if(mode===1)main=main.concat(best.slice(1));else if(mode===2)main=main.concat(best.slice(0,-1).reverse());else if(mode===3)main=best.concat(main.slice(1));else main=best.slice(0,-1).reverse().concat(main);}
+ return main})();
+const coastChain=(()=>{let c=coastMain.slice();
+ if(c[0][0]>c[c.length-1][0])c=c.slice().reverse(); // south first, north last
+ // extend the north end out of the window top, with a slight westerly lean like the real coast
+ if(c[c.length-1][0]<-31.9)c=c.concat([[-31.896,c[c.length-1][1]-0.008]]);
+ return c})();
+const landD=(()=>{const pts=coastChain.map(p=>projection([p[1],p[0]]));let d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');const north=pts[pts.length-1],south=pts[0];d+=`L830 ${north[1].toFixed(1)}L830 ${south[1].toFixed(1)}Z`;return d})();
+const landInkD='M'+coastChain.map(p=>{const [x,y]=projection([p[1],p[0]]);return x.toFixed(1)+' '+y.toFixed(1)}).join('L');
 const riverD=[...geo.riverOuter,geo.mouth].map(l=>dOf(l)+'Z').join('');
 const harbourD=Object.values(geo.harbours).map(l=>dOf(l)+'Z').join('');
 const moleD=Object.values(geo.moles).map(l=>dOf(l)+'Z').join('');
