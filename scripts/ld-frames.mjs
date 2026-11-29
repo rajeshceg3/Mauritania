@@ -1,0 +1,18 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch();
+const shot=async(w,h,url,name,wait=1600)=>{const pg=await b.newPage({viewport:{width:w,height:h}});await pg.goto('http://localhost:4173/'+url,{waitUntil:'networkidle'});await pg.waitForTimeout(wait);await pg.screenshot({path:'/tmp/frames/'+name+'.png'});await pg.close()};
+await shot(1280,800,'','f1-1280-map');
+await shot(390,844,'','f2-390-map');
+await shot(390,844,'#wastwater/1','f3-390-journey',1100);
+await shot(320,568,'#aira/1','f4-320-journey',1100);
+await shot(568,320,'','f5-568-map');
+await shot(568,320,'#ullswater/1','f6-568-journey',1100);
+const pg=await b.newPage({viewport:{width:1280,height:800}});
+await pg.goto('http://localhost:4173/',{waitUntil:'networkidle'});await pg.waitForTimeout(1400);
+await pg.evaluate(()=>{document.querySelector('#theme').click()});
+await pg.waitForTimeout(900);
+await pg.screenshot({path:'/tmp/frames/f7-1280-map-dark.png'});
+await pg.evaluate(()=>{document.querySelector('#theme').click();document.querySelector('[aria-label="About this atlas"],#info').click()});
+await pg.waitForTimeout(900);
+await pg.screenshot({path:'/tmp/frames/f8-colophon.png'});
+await b.close();console.log('frames done');

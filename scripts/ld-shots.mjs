@@ -1,0 +1,14 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch();
+const pg=await b.newPage({viewport:{width:1280,height:800}});
+const errs=[];pg.on('console',m=>{if(m.type()==='error')errs.push(m.text())});pg.on('pageerror',e=>errs.push(String(e)));
+await pg.goto('http://localhost:5174/',{waitUntil:'networkidle'});await pg.waitForTimeout(2400);
+await pg.screenshot({path:'/tmp/ld-1280-map.png'});
+const p2=await b.newPage({viewport:{width:390,height:844}});
+await p2.goto('http://localhost:5174/',{waitUntil:'networkidle'});await p2.waitForTimeout(2200);
+await p2.screenshot({path:'/tmp/ld-390-map.png'});
+const p3=await b.newPage({viewport:{width:568,height:320}});
+await p3.goto('http://localhost:5174/#windermere/1',{waitUntil:'networkidle'});await p3.waitForTimeout(1200);
+await p3.screenshot({path:'/tmp/ld-568-journey.png'});
+console.log('errors:',errs.length?errs.join(' | '):'none');
+await b.close();console.log('done');
