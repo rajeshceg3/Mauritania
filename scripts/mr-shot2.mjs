@@ -1,0 +1,10 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch();
+const errs=[];
+const pg=await b.newPage({viewport:{width:390,height:844}}); pg.on('pageerror',e=>errs.push(String(e)));
+await pg.goto('http://localhost:5175/',{waitUntil:'networkidle'}); await pg.waitForTimeout(2600);
+await pg.screenshot({path:'/tmp/mr-390.png'});
+const pg2=await b.newPage({viewport:{width:568,height:320}});
+await pg2.goto('http://localhost:5175/',{waitUntil:'networkidle'}); await pg2.waitForTimeout(2200);
+await pg2.screenshot({path:'/tmp/mr-568.png'});
+console.log('ERRS:',errs.join('|')||'none'); await b.close();
