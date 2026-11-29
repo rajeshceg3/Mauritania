@@ -78,3 +78,13 @@ dialog{padding:18px 18px 28px}
 .small-isles{stroke-width:1;opacity:.85}
 .land-shapes .small-isles{fill:#e7dab8;stroke:none}
 .wordmark{white-space:nowrap}
+
+/* arrival: settle from sea, then places surface, then the trek draws itself */
+#atlas .map-wrap{transition:transform 1.5s cubic-bezier(.22,.9,.26,1),opacity 1s ease-out}
+#atlas.arriving .map-wrap{transform:scale(1.07) translate(-2.2%,-1.6%);opacity:0;transform-origin:62% 46%}
+#atlas .map-plate{transition:opacity .45s ease,transform .45s cubic-bezier(.22,.9,.26,1)}
+#atlas:not(.surfaced) .map-plate{opacity:0;transform:translateY(7px)}
+#atlas:not(.surfaced) .plate-layer{pointer-events:none}
+#atlas:not(.traced) .trek-seg{opacity:0}
+#atlas.traced .trek-seg.walked{opacity:.85}
+@media(prefers-reduced-motion:reduce){#atlas .map-wrap,#atlas .map-plate{transition:none!important}}

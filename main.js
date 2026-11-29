@@ -105,6 +105,20 @@ $('#journey').prepend($('#return'));
 $('#map').innerHTML=map;
 $('#map').insertAdjacentHTML('beforeend',`<div class="plate-layer">${places.map(p=>`<button class="map-plate ${smallSet.includes(p.id)?'small':''} ${anchorEnd.has(p.id)?'end':''} ${anchorStart.has(p.id)?'start':''}" data-place="${p.id}" aria-label="Explore ${p.place}"><span>${p.place}</span></button>`).join('')}<span class="map-geo" data-geo="indian">Indian Ocean</span><span class="map-geo" data-geo="rottnest">Rottnest Island</span><span class="map-geo" data-geo="swanriver">Swan River</span><span class="map-geo" data-geo="gageroads">Gage Roads</span></div><p class="map-note">Follow the water. <b>12 places · 48 field notes</b> <span class="atlas-progress" id="map-progress" hidden></span></p>`);
 pickOffsets();layoutPlates();document.fonts?.ready.then(()=>{pickOffsets();layoutPlates()});let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(layoutPlates,180)});
+/* arrival: the map settles in from the sea, then places surface in journey order and the trek draws itself */
+{const atlas=$('#atlas');const still=()=>{atlas.classList.add('surfaced','traced')};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){still()}
+ else{atlas.classList.add('arriving');
+  const order=route.flatMap(id=>[$(`.map-plate[data-place="${id}"]`)]).filter(Boolean);
+  order.forEach((b,i)=>{b.style.transitionDelay=(i*45)+'ms'});
+  $$('.trek-seg').forEach(seg=>{seg.style.transitionDelay=(Number(seg.dataset.seg)*90)+'ms'});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{atlas.classList.remove('arriving');
+   setTimeout(()=>atlas.classList.add('surfaced'),1000);
+   setTimeout(()=>{atlas.classList.add('traced');
+    setTimeout(()=>{order.forEach(b=>{b.style.transitionDelay=''});$$('.trek-seg').forEach(seg=>{seg.style.transitionDelay=''})},2600)},1500);
+  }));
+  atlas.addEventListener('pointerdown',still,{once:true});
+ }}
 updateTrek();
 function updateTrek(){$$('.trek-seg').forEach(seg=>{const i=Number(seg.dataset.seg);const walked=[...seen].some(k=>k.startsWith(route[i]+':'));seg.classList.toggle('walked',walked)})}
 function $$(s){return [...document.querySelectorAll(s)]}
