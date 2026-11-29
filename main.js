@@ -17,7 +17,7 @@ const baseProj=geoMercator().fitExtent([[44,26],[712,614]],{type:'MultiPoint',co
 const projection=ll=>baseProj(ll);
 const dOf=pts=>pts.map((p,i)=>{const [x,y]=projection([p[1],p[0]]);return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join('');
 const coastChain=geo.coast;
-const seaD=(()=>{const pts=coastChain.map(p=>projection([p[1],p[0]]));const first=pts[0],last=pts[pts.length-1];return 'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+`L-40 ${last[1].toFixed(1)}L-40 -40L${first[0].toFixed(1)} -40Z`})();
+const seaD=(()=>{const pts=coastChain.map(p=>projection([p[1],p[0]]));const first=pts[0],last=pts[pts.length-1];return 'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+`L-40 700L-40 -40L${first[0].toFixed(1)} -40Z`})();
 const coastInkD='M'+coastChain.map(p=>{const [x,y]=projection([p[1],p[0]]);return x.toFixed(1)+' '+y.toFixed(1)}).join('L');
 const baysFillD=Object.values(geo.bays).map(l=>dOf(l)+'Z').join('');
 const railD=dOf(geo.rail);
@@ -26,7 +26,7 @@ const dunesD=Object.values(geo.dunes).map(f=>{const [x,y]=projection([f[1],f[0]]
 const regionNames={wsahara:'Western Sahara',adrar:'Adrar',tiris:'Tiris Zemmour'}
 const regionPts={wsahara:[-14.6,22.2],adrar:[-11.95,21.05],tiris:[-12.18,23.3]}
 const fellsText=Object.entries(regionPts).map(([k,ll])=>{const [x,y]=projection(ll);return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="rn-${k}">${regionNames[k]}</text>`}).join('');
-const labelOffsetSets={"A":{"capblanc":[-70,34],"nouadhibou":[34,-42],"graveyard":[44,12],"boulenouar":[32,-38],"erg":[-44,38],"train":[0,-46],"choum":[-96,-8],"benamera":[34,-46],"aicha":[-76,-38],"fderik":[-84,-8],"zouerate":[34,-38],"kedia":[-34,40]}};
+const labelOffsetSets={"A":{"capblanc":[-70,34],"nouadhibou":[-10,-71],"graveyard":[44,12],"boulenouar":[32,-38],"erg":[-44,38],"train":[0,-84],"choum":[-30,60],"benamera":[34,-46],"aicha":[-130,10],"fderik":[-84,-8],"zouerate":[34,-38],"kedia":[-34,40]}};
 labelOffsetSets.B={...labelOffsetSets.A};labelOffsetSets.C={...labelOffsetSets.A};labelOffsetSets.D={...labelOffsetSets.A};
 const mqD=matchMedia('(max-width:900px) and (max-height:480px)'),mqC=matchMedia('(max-width:360px)'),mqB=matchMedia('(max-width:600px)');
 let labelOffsets=labelOffsetSets.A;
@@ -43,7 +43,7 @@ map+=`<g class="map-pins" aria-hidden="true">${places.map(p=>{const [x,y]=projec
 map+=places.map(p=>{const [x,y]=projection(p.pos),[dx,dy]=labelOffsets[p.id];const d=Math.hypot(dx,dy);if(d<26)return '';return `<line class="leader" data-leader="${p.id}" aria-hidden="true" x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy}"/>`}).join('');
 const smallSet=[];
 const geoAnchors={atlantic:[0,0],arguin:[0,0]};
-{const ip=projection([-17.30,20.55]);geoAnchors.atlantic=[ip[0]-30,ip[1]];const mp=projection([-16.80,20.50]);geoAnchors.arguin=[mp[0],mp[1]-4]}
+{const ip=projection([-17.35,21.20]);geoAnchors.atlantic=[ip[0]-30,ip[1]];const mp=projection([-16.55,20.05]);geoAnchors.arguin=[mp[0],mp[1]-4]}
 function layoutPlates(){const svg=$('.atlas-svg');if(!svg)return;const ctm=svg.getScreenCTM();if(!ctm)return;const wrap=$('#map').getBoundingClientRect();
  for(const b of $$('.map-plate')){const p=places.find(q=>q.id===b.dataset.place);if(!p)continue;if(b.style.display==='none')continue;const [x,y]=projection(p.pos),[dx,dy]=labelOffsets[p.id];const pt=new DOMPoint(x+dx,y+dy).matrixTransform(ctm);
   const lx=anchorEnd.has(p.id)?pt.x-wrap.left-b.offsetWidth:anchorStart.has(p.id)?pt.x-wrap.left:pt.x-wrap.left-b.offsetWidth/2;
@@ -92,7 +92,7 @@ window.__plateTest={
 map+=`</g><g class="ocean-ink" fill="none" stroke="#4e7d78" stroke-width="1.4" opacity=".65"><path d="M70 200q10 9 20 0t20 0M56 330q10 9 20 0t20 0M90 430q10 9 20 0t20 0M480 610q14-12 28 0q14-12 28 0M600 624q14-12 28 0q14-12 28 0"/></g></svg>`;
 $('#journey').prepend($('#return'));
 $('#map').innerHTML=map;
-$('#map').insertAdjacentHTML('beforeend',`<div class="plate-layer">${places.map(p=>`<button class="map-plate ${smallSet.includes(p.id)?'small':''} ${anchorEnd.has(p.id)?'end':''} ${anchorStart.has(p.id)?'start':''}" data-place="${p.id}" aria-label="Explore ${p.place}"><span>${p.place}</span></button>`).join('')}<span class="map-geo" data-geo="atlantic">Atlantic Ocean</span><span class="map-geo" data-geo="arguin">Banc d’Arguin</span></div><p class="map-note">Follow the water. <b>12 places · 48 field notes</b> <span class="atlas-progress" id="map-progress" hidden></span></p>`);
+$('#map').insertAdjacentHTML('beforeend',`<div class="plate-layer">${places.map(p=>`<button class="map-plate ${smallSet.includes(p.id)?'small':''} ${anchorEnd.has(p.id)?'end':''} ${anchorStart.has(p.id)?'start':''}" data-place="${p.id}" aria-label="Explore ${p.place}"><span>${p.place}</span></button>`).join('')}<span class="map-geo" data-geo="atlantic">Atlantic Ocean</span><span class="map-geo" data-geo="arguin">Banc d’Arguin</span></div><p class="map-note">Follow the iron. <b>12 places · 48 field notes</b> <span class="atlas-progress" id="map-progress" hidden></span></p>`);
 pickOffsets();layoutPlates();document.fonts?.ready.then(()=>{pickOffsets();layoutPlates()});let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(layoutPlates,180)});
 /* arrival: the map settles in from the sea, then places surface in journey order and the trek draws itself */
 {const atlas=$('#atlas');const still=()=>{atlas.classList.add('surfaced','traced')};

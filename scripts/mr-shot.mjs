@@ -1,0 +1,11 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch();
+const pg=await b.newPage({viewport:{width:1280,height:800}});
+const errs=[]; pg.on('pageerror',e=>errs.push(String(e)));
+await pg.goto('http://localhost:5175/',{waitUntil:'networkidle'});
+await pg.waitForTimeout(2600);
+await pg.screenshot({path:'/tmp/mr-A.png'});
+const m=await pg.evaluate(()=>window.__plateTest?window.__plateTest.rects():null);
+console.log(JSON.stringify(m?.plates||m,null,0).slice(0,2000));
+console.log('ERRS:',errs.join('|')||'none');
+await b.close();
