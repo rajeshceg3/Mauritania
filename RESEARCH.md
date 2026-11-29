@@ -36,3 +36,16 @@ Nearby off-track vibe anchors if wanted: Atar/Adrar plateau (not on line), Bir M
 
 ## Geo plan
 Window roughly lon -17.4 to -11.8, lat 20.0 to 23.6 (Nouadhibou 20.93N -17.03; Choum 21.30 -13.07; Ben Amera 21.32 -12.81; Zouerate 22.73 -12.48). Coast chain from Nominatim or hand-authored; railway polyline via Nominatim railway relation if available, else spine through station coords. Palette: Sahara - sand paper, rust ink, dusk ambers; new helpers: dunes, erg ridges, ore wagons, loco silhouette, acacia, nomad tent, monolith.
+
+## Deep weave material (grounded 29 Nov)
+- Ben Amera: Africa's largest monolith, 633 m above the plain, 4 km north of the track at km 395; second only to Uluru (some geologists say larger counting buried base). Folklore: Ben Amera and Aicha were married; her betrayal parted them; the small rocks between are their children keeping them apart and the family together. (en.wikipedia.org/wiki/Ben_Amera, atlasobscura.com/places/ben-amera-monolith-mauritania)
+- Aicha: smaller monolith 5 km west; in 1999 a dozen international artists carved the boulders at its base for the millennium - open-air gallery in the desert. (teamhazardridesagain.com, wakayamauritania.com/en/blog/ben-amera)
+- Choum tunnel: 2 km through solid granite, dug in the early 1960s only to keep the line inside French territory because Spain's conditions were unacceptable; called the "monument to European stupidity in Africa" (Griffiths 1985). Abandoned 1991 when 5 km of track was laid through the Polisario Free Zone - the only railway in Western Sahara. Tunnel still walkable/drivable, near-total darkness. (atlasobscura.com/places/choum-tunnel, en.wikipedia.org/wiki/Choum, frrandp.com 2019)
+- Choum town: grew on trans-Saharan trading routes, declined with them; attacked by French troops 1977 as suspected Polisario base, fortifications survive; pop ~2,735 (2000); vehicles can load onto flatbed wagons here. (en.wikipedia.org/wiki/Choum)
+- Border: runs straight lines and parallels (26th parallel, 12th meridian, 21 deg 20 min arc) - the line the railway shadows. (en.wikipedia.org/wiki/Mauritania-Western_Sahara_border)
+- Train life: free to ride the ore wagons ("second class"); ~20 h; up to 40C+; 200-210 cars of 84 t; men ride atop the ore with bundles wrapped in sheets. (bbc.com/travel 2019, reuters.com 2007)
+- Sand brigade: workers shovel drifting sand off the single track by hand; rails regularly ground or replaced under 17,000 t loads. (fr.wikipedia.org/wiki/Transport_ferroviaire_en_Mauritanie)
+- Tourist "train du desert": 1-2 rakes between Choum and Zouerate with a converted Italian CFC A2n double-decker railcar as a luxury air-con coach. (fr.wikipedia)
+
+## Palette/art direction thoughts
+Sand paper base, rust/ochre ink accent (swap the #b34a24 accent family toward burnt sienna), teal only at Nouadhibou (Atlantic). Sky: heat-haze ambers; night run under stars (train rides are overnight). New art helpers: dune cordons, erg crests, ore hopper cars (repeat unit), SD40-2 loco silhouette, water tower, flatbed with car, tunnel mouth in granite spur, monolith masses, acacia, nomad tent (khaima), tea glasses.
