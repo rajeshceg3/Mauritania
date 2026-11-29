@@ -73,4 +73,4 @@ function foreground(type){
 }
 
 export const compass=`<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="21" fill="none" stroke="currentColor" stroke-width=".7"/><path d="M30 6L34 26L54 30L34 34L30 54L26 34L6 30L26 26Z" fill="none" stroke="currentColor"/><path d="M30 6L30 30L34 26Z M30 30L26 34L30 54Z" fill="currentColor"/><path d="M17 13l4 9m22-9-4 9M13 43l9-4m25 4-9-4" stroke="currentColor" stroke-width=".6"/></svg>`;
-export const shipMark=`<g class="ship-mark" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M-14 6Q0 12 14 6L10 -2H-10Z" fill="currentColor" stroke="none" opacity=".8"/><path d="M0 -2V-18M0 -16L10 -6M0 -12L-8 -5"/><path d="M-18 10q4 3 8 0m6 0q4 3 8 0m6 0q4 3 8 0" stroke-width="1.2" opacity=".5"/></g>`;
+export const shipMark=`<g class="ship-mark" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M-13 5Q0 11 13 5L9 -3H-9Z"/><path d="M0 -3V-19M0 -17L11 -7M0 -13L-9 -6"/><path d="M-18 9q4 3 8 0m6 0q4 3 8 0m6 0q4 3 8 0" stroke-width="1.1" opacity=".5"/></g>`;

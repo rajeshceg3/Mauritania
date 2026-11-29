@@ -73,3 +73,8 @@ dialog{padding:18px 18px 28px}
 [data-theme=dark] .scene-coordinates{color:#eeddb6;background:#241a11}
 
 @media(max-width:1340px){.title-mark{display:none}}
+.atlas-svg.crop .small-isles{display:none}
+.atlas-svg.crop{overflow:hidden}
+.small-isles{stroke-width:1;opacity:.85}
+.land-shapes .small-isles{fill:#e7dab8;stroke:none}
+.wordmark{white-space:nowrap}
