@@ -9,7 +9,7 @@ export const defs=`<defs>
 <linearGradient id="slateg" x2="0" y2="1"><stop stop-color="#8d8f8a"/><stop offset="1" stop-color="#6a6d68"/></linearGradient>
 <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="#4b3626" stroke-opacity=".12" stroke-width=".8"/></pattern>
 <pattern id="stipple" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".9" fill="#4b3626" fill-opacity=".16"/><circle cx="8" cy="9" r=".7" fill="#4b3626" fill-opacity=".12"/></pattern>
-</defs>`;
+<linearGradient id="seafadeg" gradientUnits="userSpaceOnUse" x1="-40" y1="0" x2="55" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="seafadem"><rect x="-40" y="-40" width="880" height="740" fill="url(#seafadeg)"/></mask></defs>`;
 
 /* generators */
 const gull=(x,y,s=1,c=ink)=>`<path class="seabird" transform="translate(${x} ${y}) scale(${s})" d="M0 0q7-8 14 0M-14 2q6-7 12 0" fill="none" stroke="${c}" stroke-width="1.6" opacity=".65"/>`;
