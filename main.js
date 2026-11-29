@@ -38,12 +38,12 @@ const moleD=Object.values(geo.moles).map(l=>dOf(l)+'Z').join('');
 const rottD=dOf(geo.rottnest)+'Z';const isleD=['carnac','parker','henrietta'].map(k=>dOf(geo.islets[k])+'Z').join('');
 const lakesD=geo.rottnestLakes.map(l=>dOf(l)+'Z').join('');
 
-const labelOffsetSets={"A":{"monument":[-61,-41],"prison":[-26,51],"artscentre":[-55,-20],"strip":[53,18],"markets":[-85,18],"quay":[-122,9],"boats":[-1,105],"westend":[8,-69],"wrecks":[-41,41],"beach":[-25,-51],"roundhouse":[-110,8],"mole":[7,78]},"B":{"prison":[-26,51],"strip":[-26,-51],"quay":[53,18],"roundhouse":[1,57],"mole":[-26,-51]},"C":{"prison":[-26,51],"quay":[-26,-51],"roundhouse":[31,-47]},"D":{"prison":[-26,51],"strip":[-42,-41],"quay":[50,26],"roundhouse":[20,53],"mole":[1,-57]}};
+const labelOffsetSets={"A":{"monument":[-26,-51],"prison":[-36,46],"artscentre":[-55,-20],"strip":[53,18],"markets":[-63,65],"quay":[-122,9],"boats":[-164,6],"westend":[109,-68],"wrecks":[-115,-8],"beach":[-25,-51],"roundhouse":[-147,31],"mole":[-145,-34]},"B":{"prison":[-26,51],"strip":[-26,-51],"quay":[50,31],"roundhouse":[1,57],"mole":[-26,-51]},"C":{"prison":[10,78],"quay":[50,-46],"roundhouse":[8,60]},"D":{"prison":[-36,46],"strip":[-42,-41],"quay":[-15,100],"roundhouse":[-6,-59],"mole":[-24,51]}};
 const mqD=matchMedia('(max-width:900px) and (max-height:480px)'),mqC=matchMedia('(max-width:360px)'),mqB=matchMedia('(max-width:600px)');
 let labelOffsets=labelOffsetSets.A;
 const visibleSets={A:['mole','boats','beach','roundhouse','westend','prison','markets','strip','artscentre','monument','wrecks','quay'],B:['mole','roundhouse','prison','strip','quay'],C:['roundhouse','prison','quay'],D:['mole','roundhouse','prison','strip','quay']};
 let visibleSet=null;
-const viewBoxes={A:'0 0 760 640',B:'292 33 400 612',C:'309 154 350 369',D:'269 138 430 402'};
+const viewBoxes={A:'0 0 760 640',B:'292 33 400 612',C:'296 140 376 396',D:'269 138 430 402'};
 function pickOffsets(){const cls=mqD.matches?'D':mqC.matches?'C':mqB.matches?'B':'A';labelOffsets=labelOffsetSets[cls];visibleSet=visibleSets[cls];const svg=$('.atlas-svg');if(svg){if(svg.getAttribute('viewBox')!==viewBoxes[cls])svg.setAttribute('viewBox',viewBoxes[cls]);svg.classList.toggle('crop',cls!=='A')}
  $$('.map-plate').forEach(b=>{b.style.display=visibleSet&&!visibleSet.includes(b.dataset.place)?'none':''});
  $$('line.leader').forEach(l=>{l.style.display=visibleSet&&!visibleSet.includes(l.dataset.leader)?'none':''})}

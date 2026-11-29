@@ -4,7 +4,7 @@ import fs from 'fs';
 const SETS={
  A:{vp:[1280,800],visible:['mole','boats','beach','roundhouse','westend','prison','markets','strip','artscentre','monument','wrecks','quay'],crop:[8,8,752,624],geo:true},
  B:{vp:[390,844],visible:['mole','roundhouse','prison','strip','quay'],crop:[292,33,400,612]},
- C:{vp:[320,568],visible:['roundhouse','prison','quay'],crop:[309,154,350,369]},
+ C:{vp:[320,568],visible:['roundhouse','prison','quay'],crop:[296,140,376,396]},
  D:{vp:[568,320],visible:['mole','roundhouse','prison','strip','quay'],crop:[269,138,430,402]},
 };
 const b=await chromium.launch();
@@ -40,6 +40,8 @@ for(const name of Object.keys(SETS)){
   let x0=anchorEnd.has(id)?ex-w:anchorStart.has(id)?ex:ex-w/2;
   return [x0,ey-h/2,x0+w,ey+h/2];
  }
+ const segcross=(a,b,c,d)=>{const r=[b[0]-a[0],b[1]-a[1]],s=[d[0]-c[0],d[1]-c[1]];const den=r[0]*s[1]-r[1]*s[0];if(Math.abs(den)<1e-9)return false;const t=((c[0]-a[0])*s[1]-(c[1]-a[1])*s[0])/den,u=((c[0]-a[0])*r[1]-(c[1]-a[1])*r[0])/den;return t>0.08&&t<0.92&&u>0.08&&u<0.92};
+ const leaders={};
  function cost(id,dx,dy){
   const bb=bbox(id,dx,dy);
   let c=0;
@@ -56,7 +58,9 @@ for(const name of Object.keys(SETS)){
   for(const k in boxes){const g=boxes[k];
    // segment vs rect sampling
    for(let t=0.15;t<0.9;t+=0.12){const lx=px+(ex-px)*t,ly=py+(ey-py)*t;
-    if(lx>g[0]-3&&lx<g[2]+3&&ly>g[1]-3&&ly<g[3]+3){c+=260;break}}}
+    if(lx>g[0]-3&&lx<g[2]+3&&ly>g[1]-3&&ly<g[3]+3){c+=320;break}}}
+  // leader crossing another leader
+  for(const k in leaders){if(segcross([px,py],[ex,ey],leaders[k][0],leaders[k][1]))c+=450}
   // pill covering another pin
   for(const k in pins){if(k===id)continue;const q=pins[k];
    if(q[0]>bb[0]&&q[0]<bb[2]&&q[1]>bb[1]&&q[1]<bb[3])c+=120}
@@ -72,7 +76,7 @@ for(const name of Object.keys(SETS)){
    const c=cost(id,dx,dy);
    if(c<bc-0.01){bc=c;best=[dx,dy]}
   }}
-  placed[id]=best;boxes[id]=bbox(id,best[0],best[1]);
+  placed[id]=best;boxes[id]=bbox(id,best[0],best[1]);leaders[id]=[[pins[id][0],pins[id][1]],[pins[id][0]+best[0],pins[id][1]+best[1]]];
  }
  // local jitter passes
  for(let pass=0;pass<3;pass++){
