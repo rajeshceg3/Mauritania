@@ -104,3 +104,5 @@ dialog{padding:18px 18px 28px}
 @media (max-width:900px) and (max-height:480px){.copy-wrap{flex:1;margin-top:0}.copy-wrap .story-copy{flex:1}.sketch-ring{transform:translate(-50%,-50%) scale(.8)}}
 
 .copy-wrap .story-copy{margin-top:0}
+
+#field-note[hidden]{display:none}.sources-line{display:flex;align-items:center;gap:12px;margin:22px 0 0;font-size:13px;color:var(--muted,inherit);opacity:.85}.sources-line a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px;color:inherit}
