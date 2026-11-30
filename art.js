@@ -84,9 +84,9 @@ export function scene(place){
 <g class="lyr lyr-sky">${sky}</g>
 <g class="lyr lyr-mid">${water?`<ellipse class="sun-glare" cx="0" cy="500" rx="64" ry="86" style="transform:translate(var(--sunx,620px),0);fill:var(--sun,#f6ecc4)" opacity=".13"/>`:""}${landmark(place.type)}</g>
 <g class="lyr lyr-fore">${foreground(place.type)}</g>
-<rect class="light-shade" width="850" height="680" style="fill:var(--shade,#6a5a4a);opacity:var(--shadeop,0);mix-blend-mode:multiply;pointer-events:none"/>
-<rect class="glow-rect" width="850" height="680" fill="#e8843a" style="opacity:var(--glow,0);mix-blend-mode:soft-light;pointer-events:none"/>
-<rect width="850" height="680" fill="#f4ead3" filter="url(#paper)" opacity=".075" style="pointer-events:none;mix-blend-mode:multiply"/></svg>`.replaceAll('id="','id="scene-').replaceAll('url(#','url(#scene-');
+<rect class="light-shade" x="-300" width="1450" height="680" style="fill:var(--shade,#6a5a4a);opacity:var(--shadeop,0);mix-blend-mode:multiply;pointer-events:none"/>
+<rect class="glow-rect" x="-300" width="1450" height="680" fill="#e8843a" style="opacity:var(--glow,0);mix-blend-mode:soft-light;pointer-events:none"/>
+<rect x="-300" width="1450" height="680" fill="#f4ead3" filter="url(#paper)" opacity=".075" style="pointer-events:none;mix-blend-mode:multiply"/></svg>`.replaceAll('id="','id="scene-').replaceAll('url(#','url(#scene-');
 }
 
 function foreground(type){
