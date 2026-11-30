@@ -27,15 +27,15 @@ const regionNames={wsahara:'Western Sahara',adrar:'Adrar',tiris:'Tiris Zemmour'}
 const regionPts={wsahara:[-14.6,22.2],adrar:[-11.95,21.05],tiris:[-12.18,23.3]}
 const fellsText=Object.entries(regionPts).map(([k,ll])=>{const [x,y]=projection(ll);return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="rn-${k}">${regionNames[k]}</text>`}).join('');
 const labelOffsetSets={"A":{"capblanc":[-30,60],"nouadhibou":[52,-56],"graveyard":[110,26],"boulenouar":[32,-38],"erg":[-44,38],"train":[0,-84],"choum":[-30,60],"benamera":[34,-46],"aicha":[-130,10],"fderik":[-84,-8],"zouerate":[34,-38],"kedia":[-34,40]}};
-labelOffsetSets.B={...labelOffsetSets.A,nouadhibou:[139,-56],boulenouar:[32,-70],benamera:[-56,-25],zouerate:[-88,-38],kedia:[-85,40]};
+labelOffsetSets.B={...labelOffsetSets.A,nouadhibou:[139,-56],boulenouar:[32,-110],train:[-95,100],benamera:[-56,-25],zouerate:[-88,-38],kedia:[-85,40]};
 labelOffsetSets.C={...labelOffsetSets.A,nouadhibou:[210,-56],benamera:[-60,-46],zouerate:[-145,-12],kedia:[-140,40],choum:[-70,60]};
 labelOffsetSets.D={...labelOffsetSets.A,nouadhibou:[90,-56],boulenouar:[104,-98],benamera:[8,-46],zouerate:[-14,-30]};
 const mqD=matchMedia('(max-width:900px) and (max-height:480px)'),mqC=matchMedia('(max-width:360px)'),mqB=matchMedia('(max-width:600px)');
 let labelOffsets=labelOffsetSets.A;
 const visibleSets={A:['capblanc','nouadhibou','graveyard','boulenouar','erg','train','choum','benamera','aicha','fderik','zouerate','kedia'],B:['nouadhibou','boulenouar','train','choum','benamera','zouerate','kedia'],C:['nouadhibou','train','choum','zouerate','kedia'],D:['nouadhibou','boulenouar','choum','benamera','zouerate']};
 let visibleSet=null;
-const viewBoxes={A:'0 0 760 640',B:'90 60 580 560',C:'190 170 400 360',D:'90 60 580 560'};
-function pickOffsets(){const cls=mqD.matches?'D':mqC.matches?'C':mqB.matches?'B':'A';labelOffsets=labelOffsetSets[cls];visibleSet=visibleSets[cls];const svg=$('.atlas-svg');if(svg){if(svg.getAttribute('viewBox')!==viewBoxes[cls])svg.setAttribute('viewBox',viewBoxes[cls]);svg.classList.toggle('crop',cls!=='A');svg.setAttribute('preserveAspectRatio','xMidYMid slice')}
+const viewBoxes={A:'0 0 760 640',B:'70 90 610 520',C:'190 170 400 360',D:'90 60 580 560'};
+function pickOffsets(){const cls=mqD.matches?'D':mqC.matches?'C':mqB.matches?'B':'A';labelOffsets=labelOffsetSets[cls];visibleSet=visibleSets[cls];const svg=$('.atlas-svg');if(svg){if(svg.getAttribute('viewBox')!==viewBoxes[cls])svg.setAttribute('viewBox',viewBoxes[cls]);svg.classList.toggle('crop',cls!=='A');svg.setAttribute('preserveAspectRatio',cls==='B'?'xMidYMid meet':'xMidYMid slice')}
  $$('.map-plate').forEach(b=>{b.style.display=visibleSet&&!visibleSet.includes(b.dataset.place)?'none':''});
  $$('line.leader').forEach(l=>{l.style.display=visibleSet&&!visibleSet.includes(l.dataset.leader)?'none':''})}
 [mqD,mqC,mqB].forEach(m=>m.addEventListener('change',()=>{pickOffsets();layoutPlates()}));
