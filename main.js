@@ -132,7 +132,7 @@ function applyLight(svg){
  for(const key of['sky0','sky1','sun','shade','rock','water','shell'])svg.style.setProperty('--'+key,hexLerp(a[key],b[key],k));
  for(const key of['shadeop','starop','duskop','glow'])svg.style.setProperty('--'+key,(a[key]+(b[key]-a[key])*k).toFixed(3));
  svg.style.setProperty('--sunx',(a.sunx+(b.sunx-a.sunx)*k)+'px');
- svg.style.setProperty('--suny',(a.suny+(b.suny-a.suny)*k)+'px');
+ {const sy=a.suny+(b.suny-a.suny)*k;svg.style.setProperty('--suny',(matchMedia('(max-width:600px)').matches?Math.max(sy,300):sy)+'px')}
  const s0=svg.querySelector('.sky0'),s1=svg.querySelector('.sky1');if(s0)s0.style.stopColor=hexLerp(a.sky0,b.sky0,k);if(s1)s1.style.stopColor=hexLerp(a.sky1,b.sky1,k);
  const w0=svg.querySelector('.water0'),w1=svg.querySelector('.water1');if(w0){const w=hexLerp(a.water,b.water,k);w0.style.stopColor=w;if(w1)w1.style.stopColor=hexLerp(a.water,b.water,Math.min(1,k*1.15))}
 }
