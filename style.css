@@ -118,3 +118,5 @@ dialog{padding:18px 18px 28px}
 @media(max-width:900px) and (max-height:480px){#return{min-height:44px;font-size:14px}#field-note{min-height:44px}}
 
 @media(max-width:1100px){.fell-names{display:none}}
+
+@media(max-width:600px) and (min-height:481px){.story{min-height:0}}
