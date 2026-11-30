@@ -1,0 +1,6 @@
+{
+ "name": "mauritania",
+ "must": "ore train",
+ "mustnot": "lake district|fremantle|australia",
+ "stale": "lake-district-atlas|port town|Fremantle|Wadjemup|Swan River|Cumbria|Lake District|Belle Isle|Beatrix|fremantle-atlas|australia-atlas"
+}
