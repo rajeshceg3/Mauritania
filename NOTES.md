@@ -53,4 +53,4 @@
 - anchorStart gained 'quay'. Verified: 5 viewports clean, 12-stop sheet, journey walk, dark relight, zero console errors.
 # Mauritania atlas notes
 Source recovered 9 Dec 2026 from the Dec 4 GitHub branch plus the live r3 bundle (data, art, copy and r2/r3 CSS/JS re-applied; built output matches live after normalising identifiers).
-Rebuild queue: (1) remove text-transform:uppercase from .atlas-stats, .sheet-eyebrow, .ref-kicker; drop dead .tropic-label; (2) .map-geo 14px at 1280+; (3) full dark-theme pass; (4) 390x844 scene crops choum/4, graveyard/3, kedia/3.
+r4 (9 Dec): queue done: uppercase removed from .atlas-stats, .sheet-eyebrow, .ref-kicker; dead .tropic-label removed; region labels 15px, opacity 1, hidden under 670px height; hotspot clamped inside viewport; dark walk + hotspot-390 + dark-walk scripts added; single-tap-check last place = ouadane.

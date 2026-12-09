@@ -19,7 +19,7 @@ for(const id of ids){
    if(h2!==`#${id}/${s+1}`||after===before)fail.push(`${w} ${id}/${s} first tap did not advance (${h2})`)}
  }
 }
-{const last='kedia';await p.goto(`${base}#${last}/4`,{waitUntil:'networkidle'});await p.waitForTimeout(400);
+{const last='ouadane';await p.goto(`${base}#${last}/4`,{waitUntil:'networkidle'});await p.waitForTimeout(400);
  const lab=await p.evaluate(()=>document.querySelector('#next').getAttribute('aria-label'));if(!/notebook/i.test(lab))fail.push(`${w} last place label is "${lab}"`);
  await p.click('#next');await p.waitForTimeout(250);n++;if(!await p.evaluate(()=>document.querySelector('#sheet').open))fail.push(`${w} last place first tap did not open the finale`)}
 await p.close()}
