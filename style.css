@@ -130,3 +130,8 @@ dialog{padding:18px 18px 28px}
 @media(max-width:900px) and (max-height:480px){.story{overflow-y:auto;overflow-x:hidden}.story-copy,.copy-wrap .story-copy{flex:none;min-height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-bottom:12px}.copy-wrap{flex:none}.copy-more{display:none}.story-bottom{margin-top:14px}}
 /* r5 landscape: the whole page scrolls once; the scene stays pinned on the right */
 @media(max-width:900px) and (max-height:480px){#journey{height:auto;min-height:100svh;max-height:none;overflow:visible}.story{height:auto;max-height:none;min-height:100svh;overflow:visible}.scene-viewport{position:fixed;top:0;right:0;width:52%;height:100svh}}
+/* r6: nothing sits over scrolled text. Portrait: the back pill scrolls away with the header (it was fixed). Bottom bar is opaque with no fade strip. Landscape: reserve room under the back pill. */
+.story-bottom:before{display:none!important}
+@media(max-width:600px) and (min-height:481px){body.on-journey #return{position:absolute;top:14px;left:12px}.story-bottom{background:var(--paper);opacity:1}}
+@media(max-width:900px) and (max-height:480px){.story{padding-top:64px}}
+@media(max-width:900px) and (max-height:480px){#place-title{margin-bottom:6px!important}.story{padding-top:64px}}
