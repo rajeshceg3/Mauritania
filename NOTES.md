@@ -51,3 +51,6 @@
 - Land fill rebuilt: coastMain join + north-end extension out of window (Garden Island excluded; it closed wrong as mainland).
 - Crop viewBoxes recentered: B '300 150 400 380', C '330 165 350 314', D '280 155 430 355'; .atlas-svg.crop overflow:hidden.
 - anchorStart gained 'quay'. Verified: 5 viewports clean, 12-stop sheet, journey walk, dark relight, zero console errors.
+# Mauritania atlas notes
+Source recovered 9 Dec 2026 from the Dec 4 GitHub branch plus the live r3 bundle (data, art, copy and r2/r3 CSS/JS re-applied; built output matches live after normalising identifiers).
+Rebuild queue: (1) remove text-transform:uppercase from .atlas-stats, .sheet-eyebrow, .ref-kicker; drop dead .tropic-label; (2) .map-geo 14px at 1280+; (3) full dark-theme pass; (4) 390x844 scene crops choum/4, graveyard/3, kedia/3.
