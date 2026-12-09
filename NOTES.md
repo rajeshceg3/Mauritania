@@ -54,3 +54,4 @@
 # Mauritania atlas notes
 Source recovered 9 Dec 2026 from the Dec 4 GitHub branch plus the live r3 bundle (data, art, copy and r2/r3 CSS/JS re-applied; built output matches live after normalising identifiers).
 r4 (9 Dec): queue done: uppercase removed from .atlas-stats, .sheet-eyebrow, .ref-kicker; dead .tropic-label removed; region labels 15px, opacity 1, hidden under 670px height; hotspot clamped inside viewport; dark walk + hotspot-390 + dark-walk scripts added; single-tap-check last place = ouadane.
+r5 (9 Dec): Gate 4 + Rules HOLD fix: no nested narration scroll (portrait phones: page grows and scrolls once; landscape: page scrolls, scene pinned), fade mask and "More text below" chip removed. scripts/story-fast.mjs measures all 224 states.
